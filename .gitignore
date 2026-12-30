@@ -10,6 +10,8 @@ __pycache__/
 *.safetensors
 *.parquet
 *.zip
+*.tar.gz
+image.sha256
 *.whl
 *.shown.jsonl
 runs/

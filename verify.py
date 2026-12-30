@@ -199,6 +199,25 @@ def score(work, root, frozen):
     return records
 
 
+def differences(frozen, custom, report):
+    header = "group\tid\tfrozen_rank\tnew_rank\tfrozen_chars\tnew_chars\tfrozen_refs\tnew_refs\thits_changed"
+    rows = [header]
+    for key, (rank, size, hits) in frozen.items():
+        group, qid = key.split("/", 1)
+        r, s, h = custom[key]
+        row = (group, qid, rank, r, size, s, sum(map(len, hits)), sum(map(len, h)), int(hits != h))
+        rows.append("\t".join("-" if x is None else str(x) for x in row))
+    for i, field in enumerate(("rank", "chars", "hits")):
+        changed = sum(custom[k][i] != frozen[k][i] for k in frozen)
+        print(f"Questions with different {field} values: {changed}/{len(frozen)}")
+    gained = sum(not frozen[k][0] and bool(custom[k][0]) for k in frozen)
+    lost = sum(bool(frozen[k][0]) and not custom[k][0] for k in frozen)
+    print(f"Newly found: {gained}, no longer found: {lost}")
+    if report is not None:
+        with report.open("x", encoding="utf8", newline="\n") as out:
+            print(*rows, sep="\n", file=out)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -209,16 +228,22 @@ def main():
         "--results", type=Path, metavar="DIR",
         help="Also score another results directory with the same four subfolders and compare against frozen v10.",
     )
+    parser.add_argument(
+        "--diff", type=Path, metavar="FILE",
+        help="Write one TSV row per question (requires --results and a new filename).",
+    )
     args = parser.parse_args()
+    if args.diff is not None and args.results is None:
+        parser.error("--diff requires --results")
+    if args.diff is not None and args.diff.exists():
+        parser.error("Choose a new TSV file for --diff")
     with TemporaryDirectory(prefix="recall-") as folder:
         work = Path(folder)
         prepare(work, args.dataset)
         frozen = score(work, RELEASE, True)
         if args.results is not None:
             custom = score(work, args.results, False)
-            for i, field in enumerate(("rank", "chars", "hits")):
-                changed = sum(custom[k][i] != frozen[k][i] for k in frozen)
-                print(f"Questions with different {field} values: {changed}/{len(frozen)}")
+            differences(frozen, custom, args.diff)
     print("Verified all per-question ranks and summary rows against the official CLI.")
 
 

@@ -11,7 +11,7 @@ An independent experiment from RuoCun, based on [Kline-song/InsightMem](https://
 From a clean clone, use Python 3.11 with just the standard library. Both commands fetch pinned public files over HTTPS, check SHA-256 digests and invoke the official scorer. They require no credentials, API keys, model weights or inference service.
 
 ```sh
-git clone https://github.com/hmmgotit/InsightMem-v10.git
+git clone --branch v10.0.0 https://github.com/hmmgotit/InsightMem-v10.git
 cd InsightMem-v10
 python verify.py
 python compare.py
@@ -39,10 +39,12 @@ python -m venv .venv
 export PYTHONHASHSEED=4
 python -m pip install --only-binary=:all: -r requirements.txt
 python run.py all
-python verify.py --results runs/default
+python verify.py --results runs/default --diff runs/ranks.tsv
 ```
 
-The last command reports differences in ranks, character counts and ordered message references against the published run. Floating point, tokenization, CPU dispatch and SQLite versions can affect ordering. Check the counts before reporting a reproduction.
+The last command reports differences in ranks, character counts and ordered message references against the published run. The optional `--diff` file has one row per question and must be a new file. We use rank 0 for a miss. Floating point, tokenization, CPU dispatch and SQLite versions can affect ordering. Check the counts before reporting a reproduction.
+
+The [public rebuild workflow](.github/workflows/reproduce.yml) starts from the pinned inputs on separate Windows and Linux runners. It scores the freshly generated hits for each operating system against the archive. Look at the two `regrade` jobs for scores and differences. Passing the rescore check alone means that the archived output was scored correctly. The Windows 11 reference machine used Python 3.11.9 on a Ryzen 5 5600.
 
 - For a small trial use `python run.py all --group pt --output runs/pt-test` in a fresh work directory. Other keys are `funes`, `zh` and `thomas`. The four-set comparison expects all four directories.
 - To split network and compute stages, run `python run.py fetch`, `python run.py index --offline`, then `python run.py search --offline`. Start in an empty work directory for a fresh build. Existing indexes and output files are protected. Set `--work`, `--dataset`, `--indexes` or `--output` to override their paths.
@@ -52,14 +54,19 @@ The last command reports differences in ranks, character counts and ordered mess
 
 ## Container
 
-The [Dockerfile](Dockerfile) pins the base image, includes the code and coordinate files, and leaves the model and corpus downloads to runtime. For Linux x86-64 from the repository root, use a new persistent directory for each build.
+The [Dockerfile](Dockerfile) pins the base image, includes the code and coordinate files, and leaves the model and corpus downloads to runtime. On Linux x86-64 download the CPU image from [the release](https://github.com/hmmgotit/InsightMem-v10/releases/tag/v10.0.0) or build it from the pinned checkout. Run in a directory with at least 10 GB free.
 
 ```sh
-docker build -t insightmem-v10 .
-docker run --rm insightmem-v10
+base=https://github.com/hmmgotit/InsightMem-v10/releases/download/v10.0.0
+curl -fLO "$base/image.sha256"
+curl -fLO "$base/insightmem-v10-linux-amd64.tar.gz"
+sha256sum -c image.sha256 && docker load -i insightmem-v10-linux-amd64.tar.gz
+# To build from source instead of downloading, use the following command
+# docker build -t insightmem-v10:v10.0.0 .
+docker run --rm insightmem-v10:v10.0.0
 mkdir -p runs/container
-docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/runs/container:/data" insightmem-v10 python run.py all --work /data/work --output /data/results
-docker run --rm -v "$PWD/runs/container:/data:ro" insightmem-v10 python verify.py --results /data/results
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/runs/container:/data" insightmem-v10:v10.0.0 python run.py all --work /data/work --output /data/results
+docker run --rm -v "$PWD/runs/container:/data:ro" insightmem-v10:v10.0.0 python verify.py --results /data/results
 ```
 
 ## How retrieval works
