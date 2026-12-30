@@ -18,6 +18,25 @@ eight blocks. The last column subtracts the Funes count from the v10 count.
 | swe-chat-pt | 36 | 33 | 1 | 0 | 2 | +1 |
 | **Coding** | **476** | **379** | **36** | **25** | **36** | **+11** |
 
+### What did the 36 additional hits show?
+
+Filter the [476 paired rows](paired.tsv) on `outcome = v10_only`.
+For 23 of these 36 questions v10 displayed a complete component of a
+target message. For the other 13 it displayed only clipped target
+components. On 11 of the 36 questions a block referencing the first target
+also contained the benchmark quote verbatim. These counts overlap.
+See the [visibility definitions](visibility.md). We lack equivalent
+component-level annotations for Funes, so these counts cannot establish
+which system answered more questions.
+
+The join key is the pair of group and original question ID. The rank
+columns come from the two scorer runs in [compare.py](../compare.py).
+A zero means no hit in eight blocks. The chars columns come directly
+from each result and the refs columns sum the eight list lengths.
+The final two columns come from [visibility.tsv](visibility.tsv), using
+each group's original question order. This table was added to the main
+branch after v10.0.0. Its input files are unchanged.
+
 ## Scores from the original result files
 
 | Group | System | Hit@1 | Hit@5 | Found@8 | MRR | Median chars | Mean references |

@@ -6,6 +6,8 @@ An independent experiment from RuoCun, based on [Kline-song/InsightMem](https://
 
 [Four sets of hits](results/README.md) · [Per-kind scores](results/scores.tsv) · [Visibility audit](results/visibility.md) · [Funes comparison](results/comparison.md) · [Configuration table](results/coverage.md) · [Data and licensing](NOTICE.md)
 
+**Rebuild results.** [Fresh runs on Windows and Linux](results/rebuilds.md) also found 415 of 476. The hosted builds changed the first matching rank on 42 questions, including one gain and one loss. [Download both runs and the per-question differences](https://github.com/hmmgotit/InsightMem-v10/releases/download/v10.0.0/coding-reruns.zip).
+
 ## Check the numbers first
 
 From a clean clone, use Python 3.11 with just the standard library. Both commands fetch pinned public files over HTTPS, check SHA-256 digests and invoke the official scorer. They require no credentials, API keys, model weights or inference service.
@@ -22,7 +24,7 @@ python compare.py
 | [Funes 1.14.0](https://huggingface.co/datasets/dacorvo/funes-recall-eval) | 223 | 374 | 404 (84.87%) | 0.5979 | 16,636 | 20.03 |
 | **InsightMem v10** | **257** | **391** | **415 (87.18%)** | **0.6565** | **15,001** | **39.47** |
 
-The paired comparison has 36 questions found only by v10 and 25 only by Funes. The largest set, funes-memory, favors Funes by two questions. We pool the four coding sets by question count. The two ShareGPT sets are excluded. See the [full comparison](results/comparison.md) for the group-level differences.
+The [paired comparison](results/paired.tsv) has 36 questions found only by v10 and 25 only by Funes. The largest set, funes-memory, favors Funes by two questions. We pool the four coding sets by question count. The two ShareGPT sets are excluded. See the [full comparison](results/comparison.md) for the group-level differences.
 
 **Interpretation.** We used these public questions during design, including analysis of earlier misses, turn selection, output budgets and excerpt placement. This is a development result. An eight-block reply may contain many short excerpts. The scorer checks message coordinates. It cannot determine whether the selected portion contains the answer. The results do not measure code fixes or end-to-end answer accuracy. The [benchmark does not rank community submissions](https://huggingface.co/datasets/huggingface/recall-eval#sharing-a-result).
 
