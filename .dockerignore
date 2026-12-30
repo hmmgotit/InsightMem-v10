@@ -1,0 +1,17 @@
+*
+!Dockerfile
+!requirements.txt
+!assets.py
+!models.py
+!ingest.py
+!run.py
+!verify.py
+!compare.py
+!engine/
+!engine/*.py
+!inputs/
+!inputs/files.json
+!results/
+!results/**
+!LICENSE
+!NOTICE.md

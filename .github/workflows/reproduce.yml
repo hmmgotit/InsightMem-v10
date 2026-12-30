@@ -1,0 +1,46 @@
+name: Reproduce the Coding benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+
+jobs:
+  rescore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check every archived hit with the pinned scorer
+        run: python3 verify.py
+      - name: Compare with published Funes 1.14.0
+        run: python3 compare.py
+
+  rebuild:
+    if: github.event_name == 'workflow_dispatch'
+    timeout-minutes: 100
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [pt, funes, zh, thomas]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build the pinned CPU environment
+        run: docker build -t v10 .
+      - name: Index and search from public inputs
+        run: |
+          mkdir -p runs
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/runs:/data" v10 python run.py all --group ${{ matrix.group }} --work /data/work --output /data/results
+      - name: Compare all coordinates and character counts
+        run: |
+          for f in runs/results/*/hits.jsonl; do
+            ref="results/$(basename "$(dirname "$f")")/hits.jsonl"
+            sha256sum "$ref" "$f"
+            cmp "$ref" "$f"
+          done

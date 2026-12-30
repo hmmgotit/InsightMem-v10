@@ -1,0 +1,58 @@
+configuration	funes_memory_240	swe_chat_zh_100	swe_chat_pt_36	thomasmustier_pi_sessions_100	found_at_8_of_476	source
+InsightMem v10	194	95	34	92	415	v10
+Funes 1.14.0	196	88	33	87	404	Funes
+Funes 1.14.0 (no type shares)	186	89	33	81	389	Funes
+Funes 1.14.0 (no reranker)	170	86	31	81	368	Funes
+Funes 1.14.0 (no type shares or reranker)	170	91	31	76	368	Funes
+BM25 fused with linkup-racine-late + bge-reranker-v2-m3	156	75	31	72	334	D7
+BM25 fused with linkup-racine-sparse + bge-reranker-v2-m3	155	72	32	73	332	D7
+BM25 fused with linkup-racine-dense + bge-reranker-v2-m3	150	76	32	68	326	D7
+BM25 fused with linkup-racine-late-xs + bge-reranker-v2-m3	150	76	29	71	326	D7
+BM25 (pool 50) + bge-reranker-v2-m3	148	79	28	70	325	D4
+BM25 fused with bge-small-en-v1.5 + bge-reranker-v2-m3	149	74	31	69	323	D6
+BM25 fused with bge-m3 + bge-reranker-v2-m3	147	77	31	67	322	D6
+BM25 fused with Qwen3-Embedding-0.6B + bge-reranker-v2-m3	144	79	32	66	321	D6
+BM25 fused with linkup-racine-sparse-xs + bge-reranker-v2-m3	150	74	29	67	320	D7
+BM25 fused with linkup-racine-dense-xs + bge-reranker-v2-m3	146	73	31	69	319	D7
+BM25 + bge-reranker-v2-m3	140	75	29	74	318	D4
+BM25 + Ettin 400M	142	72	29	74	317	D5
+BM25 fused with all-MiniLM-L6-v2 + bge-reranker-v2-m3	144	72	29	69	314	D6
+BM25 + Ettin 150M	141	70	29	73	313	D5
+BM25 + Qwen3-Reranker-0.6B	133	74	29	70	306	D4
+linkup-racine-late + bge-reranker-v2-m3	150	60	30	66	306	D7
+BM25 + Ettin 68M	136	70	29	70	305	D5
+BM25 + gte-reranker-modernbert-base	140	66	29	68	303	D4
+BM25 + Ettin 32M	141	61	28	70	300	D5
+BM25 + bge-reranker-base	129	70	29	71	299	D4
+linkup-racine-late-xs + bge-reranker-v2-m3	144	60	31	64	299	D7
+BM25 + Ettin 17M	139	59	28	71	297	D5
+BM25 fused with linkup-racine-late	143	63	28	61	295	D7
+linkup-racine-sparse + bge-reranker-v2-m3	149	49	31	65	294	D7
+BM25 fused with linkup-racine-late-xs	137	68	27	58	290	D7
+BM25 fused with linkup-racine-sparse	142	60	28	59	289	D7
+linkup-racine-late	149	51	26	58	284	D7
+BM25 fused with linkup-racine-dense	134	57	30	61	282	D7
+BM25 + ms-marco-MiniLM-L6-v2	133	55	26	67	281	D4
+BM25 fused with bge-m3	128	68	26	58	280	D6
+bge-m3 + bge-reranker-v2-m3	137	63	29	49	278	D6
+BM25 fused with Qwen3-Embedding-0.6B	120	69	28	56	273	D6
+BM25 fused with linkup-racine-sparse-xs	125	62	27	58	272	D7
+linkup-racine-sparse-xs + bge-reranker-v2-m3	137	49	29	57	272	D7
+BM25 fused with linkup-racine-dense-xs	127	60	28	55	270	D7
+linkup-racine-late-xs	137	53	24	56	270	D7
+linkup-racine-dense + bge-reranker-v2-m3	142	36	33	57	268	D7
+BM25	112	67	28	58	265	D4
+BM25 fused with bge-small-en-v1.5	129	53	27	54	263	D6
+BM25 fused with all-MiniLM-L6-v2	122	51	25	55	253	D6
+Qwen3-Embedding-0.6B + bge-reranker-v2-m3	121	66	23	41	251	D6
+linkup-racine-sparse	132	34	24	54	244	D7
+linkup-racine-dense	126	31	30	47	234	D7
+linkup-racine-dense-xs + bge-reranker-v2-m3	126	33	26	45	230	D7
+bge-small-en-v1.5 + bge-reranker-v2-m3	128	25	29	42	224	D6
+bge-m3	104	56	22	41	223	D6
+linkup-racine-sparse-xs	116	34	23	48	221	D7
+Qwen3-Embedding-0.6B	93	49	24	27	193	D6
+all-MiniLM-L6-v2 + bge-reranker-v2-m3	106	15	24	45	190	D6
+linkup-racine-dense-xs	106	27	22	33	188	D7
+bge-small-en-v1.5	101	18	21	29	169	D6
+all-MiniLM-L6-v2	81	7	16	28	132	D6
