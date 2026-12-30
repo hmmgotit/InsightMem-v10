@@ -4,7 +4,7 @@
 
 An independent experiment from RuoCun, based on [Kline-song/InsightMem](https://github.com/Kline-song/InsightMem/tree/b34b7c00f1994ea042b83bee318d2a1b33f6cdec). The v10 name belongs to this experiment. The upstream project has its own releases.
 
-[Four sets of hits](results/README.md) · [Per-kind scores](results/scores.tsv) · [Funes comparison](results/comparison.md) · [Configuration table](results/coverage.md) · [Data and licensing](NOTICE.md)
+[Four sets of hits](results/README.md) · [Per-kind scores](results/scores.tsv) · [Visibility audit](results/visibility.md) · [Funes comparison](results/comparison.md) · [Configuration table](results/coverage.md) · [Data and licensing](NOTICE.md)
 
 ## Check the numbers first
 
@@ -25,6 +25,8 @@ python compare.py
 The paired comparison has 36 questions found only by v10 and 25 only by Funes. The largest set, funes-memory, favors Funes by two questions. We pool the four coding sets by question count. The two ShareGPT sets are excluded. See the [full comparison](results/comparison.md) for the group-level differences.
 
 **Interpretation.** We used these public questions during design, including analysis of earlier misses, turn selection, output budgets and excerpt placement. This is a development result. An eight-block reply may contain many short excerpts. The scorer checks message coordinates. It cannot determine whether the selected portion contains the answer. The results do not measure code fixes or end-to-end answer accuracy. The [benchmark does not rank community submissions](https://huggingface.co/datasets/huggingface/recall-eval#sharing-a-result).
+
+Of 415 hits, 273 included at least one complete matching message component. The other 142 contained only excerpts of matching components. The [visibility audit](results/visibility.md) includes a script and a per-question digest of the displayed text for local verification.
 
 ## Rebuild and search
 

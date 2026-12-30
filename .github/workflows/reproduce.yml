@@ -22,25 +22,74 @@ jobs:
   rebuild:
     if: github.event_name == 'workflow_dispatch'
     timeout-minutes: 100
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONHASHSEED: '4'
+      PYTHONUTF8: '1'
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-24.04, windows-2022]
         group: [pt, funes, zh, thomas]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
       - name: Build the pinned CPU environment
+        if: runner.os == 'Linux'
         run: docker build -t v10 .
-      - name: Index and search from public inputs
+      - name: Index and search from public inputs on Linux
+        if: runner.os == 'Linux'
         run: |
+          lscpu | grep 'Model name'
           mkdir -p runs
           docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/runs:/data" v10 python run.py all --group ${{ matrix.group }} --work /data/work --output /data/results
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        if: runner.os == 'Windows'
+        with:
+          python-version: '3.11'
+      - name: Index and search from public inputs on Windows
+        if: runner.os == 'Windows'
+        run: |
+          Get-CimInstance Win32_Processor | Select-Object Name
+          python -m pip install --only-binary=:all: -r requirements.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -u run.py all --group ${{ matrix.group }} --work runs/work --output runs/results
+      - name: Store coordinates only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hits-${{ matrix.os }}-${{ matrix.group }}
+          path: runs/results/*/hits.jsonl
+          retention-days: 3
+          if-no-files-found: error
       - name: Compare all coordinates and character counts
+        shell: bash
         run: |
           for f in runs/results/*/hits.jsonl; do
             ref="results/$(basename "$(dirname "$f")")/hits.jsonl"
             sha256sum "$ref" "$f"
-            cmp "$ref" "$f"
+            if ! cmp "$ref" "$f"; then
+              echo "::warning::Output differs from the archive. Check the independent rescoring job."
+            fi
           done
+
+  regrade:
+    if: always() && github.event_name == 'workflow_dispatch'
+    needs: rebuild
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: hits-${{ matrix.os }}-*
+          merge-multiple: true
+          path: runs/results
+      - name: Calculate scores and report all differences from the archive
+        run: python3 verify.py --results runs/results

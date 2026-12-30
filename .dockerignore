@@ -7,6 +7,7 @@
 !run.py
 !verify.py
 !compare.py
+!audit.py
 !engine/
 !engine/*.py
 !inputs/

@@ -3,7 +3,7 @@ WORKDIR /opt/v10
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONHASHSEED=4 HOME=/tmp PIP_DISABLE_PIP_VERSION_CHECK=1
 COPY requirements.txt .
 RUN python -m pip install --no-cache-dir --only-binary=:all: -r requirements.txt && python -c "import onnxruntime, pyarrow, tokenizers, numpy"
-COPY assets.py models.py ingest.py run.py verify.py compare.py ./
+COPY assets.py models.py ingest.py run.py verify.py compare.py audit.py ./
 COPY engine/ engine/
 COPY inputs/ inputs/
 COPY results/ results/
